@@ -138,6 +138,7 @@ def cabecera(L, title, desc, ruta, extra=''):
 <meta property="og:site_name" content="iberico.martinva.org"><meta property="og:locale" content="{tr(L, 'en_GB', 'es_ES')}">
 {extra}{viejo}{FONTS}
 <style>{CSS}</style>
+<script defer src="/contador.js"></script>
 </head>
 <body><div class="wrap">
 <div class="top"><a href="{SITIO}{PRE[L]}/">{tr(L, '← The Iberian lead-plaque lexicon and 107 languages', '← El léxico de los plomos ibéricos ante 107 lenguas')}</a>
@@ -151,7 +152,8 @@ def pie(L):
 <a href="https://doi.org/10.5281/zenodo.24443588">{tr(L, 'article', 'artículo')}</a> ·
 <a href="{SITIO}{PRE[L]}/terminos/">{tr(L, 'all terms', 'todos los términos')}</a> ·
 <a href="{SITIO}{PRE[L]}/inscripciones/">{tr(L, 'inscriptions cited', 'inscripciones citadas')}</a> ·
-David Martín Valladolid · <a href="https://orcid.org/0009-0003-4884-2573">ORCID</a> · <a href="{SITIO}{PRE[L]}/#contact">{tr(L, 'contact', 'contacto')}</a> · CC BY 4.0</p></footer>
+David Martín Valladolid · <a href="https://orcid.org/0009-0003-4884-2573">ORCID</a> · <a href="{SITIO}{PRE[L]}/#contact">{tr(L, 'contact', 'contacto')}</a> · CC BY 4.0</p>
+<p>{tr(L, 'This site counts visits with GoatCounter, without cookies and without storing IP addresses.', 'Esta web cuenta las visitas con GoatCounter, sin cookies y sin guardar direcciones IP.')}</p></footer>
 </div>
 </body>
 </html>
@@ -178,9 +180,10 @@ def herramientas():
     for carpeta, (titulo, desc) in datos.items():
         f = os.path.join(DOCS, 'herramientas', carpeta, 'index.html')
         s = open(f, encoding='utf-8').read()
-        s = re.sub(r'\n<meta name="description"[^>]*>\n<link rel="canonical"[^>]*>', '', s, count=1)
+        s = re.sub(r'\n<meta name="description"[^>]*>\n<link rel="canonical"[^>]*>(\n<script defer src="/contador.js"></script>)?', '', s, count=1)
         nuevo = (f'<title>{e(titulo)}</title>\n<meta name="description" content="{e(desc)}">\n'
-                 f'<link rel="canonical" href="{SITIO}/herramientas/{carpeta}/">')
+                 f'<link rel="canonical" href="{SITIO}/herramientas/{carpeta}/">\n'
+                 '<script defer src="/contador.js"></script>')
         s, n = re.subn(r'<title>[^<]*</title>', lambda m: nuevo, s, count=1)
         assert n == 1, carpeta
         open(f, 'w', encoding='utf-8').write(s)
