@@ -3,7 +3,7 @@
    Además de las páginas vistas cuenta dos sucesos: «lee» (30 s con la página a la vista) y «sale» (clic en un enlace externo o en un PDF).
    Para no contar las visitas propias: abrir una vez https://iberico.martinva.org/#toggle-goatcounter en cada navegador. */
 (function () {
-  var CODIGO = '';
+  var CODIGO = 'iberico';
   if (!CODIGO || location.hostname !== 'iberico.martinva.org') return;
 
   var s = document.createElement('script');
